@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل المنتج | متجري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="index.html">متجري<span>.</span></a>
+      <button class="cart-btn" id="openCart">🛒 السلة <b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb"><a href="index.html">الرئيسية</a> / <span id="breadcrumbName"></span></nav>
+    <div class="product-detail" id="productDetail"></div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="panel-head">
+      <h2>سلة المشتريات</h2>
+      <button class="close" id="closeCart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+      <button class="checkout-btn" id="checkoutBtn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <button class="close modal-close" id="closeModal">×</button>
+      <h2>بيانات الطلب 📦</h2>
+      <p>اكتب بياناتك وسنتواصل معك لتأكيد الطلب.</p>
+      <div class="modal-form-scroll">
+        <form id="orderForm">
+          <label>الاسم
+            <input required id="customerName" placeholder="اكتب اسمك">
+          </label>
+          <label>رقم الهاتف
+            <input required id="customerPhone" type="tel" placeholder="01xxxxxxxxx">
+          </label>
+          <label>المحافظة
+            <select required id="customerGovernorate">
+              <option value="" disabled selected>اختر محافظتك</option>
+            </select>
+          </label>
+          <label>المدينة
+            <select required id="customerCity" disabled>
+              <option value="">Please select a Governorate first.</option>
+            </select>
+            <small id="cityHelp" class="city-help">Please select a Governorate first.</small>
+          </label>
+          <label>العنوان
+            <textarea required id="customerAddress" rows="3" placeholder="العنوان بالتفصيل"></textarea>
+          </label>
+          <div class="order-summary" id="orderSummary">
+            <div class="summary-row"><span>إجمالي المنتجات</span><span id="summaryProducts">0 ج.م</span></div>
+            <div class="summary-row"><span>تكلفة الشحن</span><span id="summaryShipping">اختر المحافظة</span></div>
+            <div class="summary-row total-row"><span>الإجمالي الكلي</span><span id="summaryGrandTotal">0 ج.م</span></div>
+          </div>
+          <button class="checkout-btn" type="submit">إرسال الطلب</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <footer>© جميع الحقوق محفوظة ل Nexlova</footer>
+
+  <script src="products-data.js"></script>
+  <script src="script.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
